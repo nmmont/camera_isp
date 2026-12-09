@@ -1,0 +1,58 @@
+project:
+  name: "Raw-to-RGB Computational ISP"
+  camera_name: "Google Pixel 9"
+  project1_results_json: "data/camera_characterization.json"
+  output_dir: "outputs"
+  figures_dir: "outputs/figures"
+
+captures:
+  base_dir: "images"
+  burst:
+    high_iso: "images/burst/high_iso"
+    mid_iso: "images/burst/mid_iso"
+    low_iso: "images/burst/low_iso"
+    mid_iso_ladder:
+        dir: "images/burst/mid_iso_ladder"
+        ladder_1_30: "images/burst/mid_iso_ladder/1_30"
+        ladder_1_60: "images/burst/mid_iso_ladder/1_60"
+        ladder_1_100: "images/burst/mid_iso_ladder/1_100"
+        ladder_1_200: "images/burst/mid_iso_ladder/1_200"
+        ladder_1_300: "images/burst/mid_iso_ladder/1_300"
+  detail: "images/detail"
+  train: "images/train_clean"
+  objects: "images/objects"
+  flat_fields: "images/flat_fields"
+  dark_frames: "images/dark_frames"
+
+preprocessing:
+  wb_gains: [1.3718, 1.0, 2.7042]
+
+demosaic:
+  default_method: "mhc"
+  reference_burst_frames: 20
+
+denoising:
+  classical:
+    method: "nlm"
+    h_param: 0.05
+    template_window_size: 7
+    search_window_size: 21
+  learned:
+    model_path: "models/denoiser_best.pt"
+    onnx_path: "models/denoiser.onnx"
+    patch_size: 128
+    batch_size: 16
+    learning_rate: 0.001
+    epochs: 15
+
+detector:
+  model_name: "fasterrcnn_resnet50_fpn"
+  confidence_threshold: 0.5
+  iou_threshold: 0.5
+
+color:
+  ccm_matrix:
+    - [1.1323, 0.6410, 0.3815]
+    - [-0.1091, 2.3368, 0.0538]
+    - [-0.0606, -1.9705, 3.8475]
+  exposure_scale: 1.0
