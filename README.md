@@ -158,7 +158,7 @@ Run the full end-to-end ISP processing, training, evaluation, ONNX export, and o
 
 ```bash
 # Run the complete ISP execution pipeline
-uv run --group learning python -m raw_to_rgb_isp.run_isp
+uv run --group learning python -m raw_to_rgb_isp.main
 ```
 
 ### 6.3 Generating Figures
@@ -170,6 +170,15 @@ To regenerate all evaluation figures and export the markdown report:
 uv run python -m raw_to_rgb_isp.report_generator
 ```
 And run all of isp_pipeline_walkthrough.ipynb for the plots/charts.
+
+### 6.4 Runnable ISP
+
+To generate an output png from this ISP. Locate the capture in image/sample/ to test that this runs.
+
+```bash
+# Run the ISP pipeline
+uv run python -m raw_to_rgb_isp.run_isp
+```
 
 ---
 
