@@ -1,0 +1,154 @@
+{
+  "_README": "EE 513 Project 2. Each entry marked [value, uncertainty/NULL] is a pair in the units named by the key. Every PSNR, SSIM and perceptual score is scored against the ground truth named in the matching _reference key.",
+  "camera": "Google Pixel 9",
+  "project1_repository_url": "https://github.com/nmmont/camera_characterization/",
+  "_comment_demosaic": "Ground truth is a re-mosaicked 2x2-block quarter-resolution image from the averaged burst (20 frames) to avoid single-frame sensor noise bias.",
+  "demosaic_reference": "2x2 block quarter resolution of the averaged burst, re-mosaicked",
+  "demosaic_reference_frames_averaged": 20,
+  "n_demosaic_test_images": 3,
+  "demosaic_psnr_bilinear_db": [
+    46.3146,
+    2.3014
+  ],
+  "demosaic_psnr_mhc_db": [
+    47.2339,
+    2.7251
+  ],
+  "demosaic_ssim_bilinear": [
+    0.9832,
+    0.0084
+  ],
+  "demosaic_ssim_mhc": [
+    0.9849,
+    0.0093
+  ],
+  "_comment_ablation": "PSNR drop (full minus ablated pipeline) from removing or reordering each stage; positive values mean the baseline pipeline is better (3 stages tested)",
+  "ablation_stage_1_name": "No Black Level",
+  "ablation_stage_1_change": "Removed black level subtraction (63.98 DN pedestal left in)",
+  "ablation_stage_1_psnr_cost_db": [
+    20.648143,
+    0.033319
+  ],
+  "ablation_stage_2_name": "No Lens Shading",
+  "ablation_stage_2_change": "Removed per-channel flat-field vignetting correction",
+  "ablation_stage_2_psnr_cost_db": [
+    12.218625,
+    0.033223
+  ],
+  "ablation_stage_3_name": "Post-Demosaic WB",
+  "ablation_stage_3_change": "Moved white balance after MHC demosaicing",
+  "ablation_stage_3_psnr_cost_db": [
+    1.599285,
+    0.028169
+  ],
+  "_comment_denoise": "Ground truth is the mean of 20 aligned static-burst frames; denoise_reference_residual_noise_dn reports estimated remaining noise in that reference",
+  "denoise_reference": "mean of N aligned frames of a static scene",
+  "denoise_ground_truth_frames_averaged": 20,
+  "denoise_reference_residual_noise_dn": [
+    1.172082,
+    0.247883
+  ],
+  "denoise_test_iso": 800,
+  "n_denoise_test_pairs": 4,
+  "denoise_psnr_noisy_db": [
+    39.349597,
+    0.04656
+  ],
+  "denoise_classical_method": "non-local means",
+  "denoise_psnr_classical_db": [
+    42.730534,
+    0.199097
+  ],
+  "denoise_ssim_classical": [
+    0.978922,
+    0.000438
+  ],
+  "denoise_psnr_learned_db": [
+    41.404666,
+    0.056776
+  ],
+  "denoise_ssim_learned": [
+    0.947867,
+    0.000498
+  ],
+  "perceptual_metric_name": "LPIPS",
+  "perceptual_classical": [
+    0.088364,
+    0.000528
+  ],
+  "perceptual_learned": [
+    0.161427,
+    0.005071
+  ],
+  "_comment_model": "Compact residual U-Net denoiser trained with L1 loss on synthetic Poisson-Gaussian patches from the Project 1 noise model",
+  "learned_model_architecture": "Compact Residual U-Net, 16 base channels",
+  "learned_model_parameters": 10147,
+  "training_pairs_source": "synthetic, from the Project 1 noise model on 10 clean base-ISO scenes",
+  "n_training_pairs": 1500,
+  "training_noise_levels_iso": [
+    22,
+    100,
+    200,
+    400,
+    800,
+    1600
+  ],
+  "training_loss": "L1",
+  "conversion_gain_used_dn_per_e": [
+    0.014762,
+    3.7e-05
+  ],
+  "read_noise_used_e": [
+    57.760512,
+    2.888026
+  ],
+  "_comment_latency": "Mean and spread over repeated runs after discarding the first run; ONNX denoiser is benchmarked at 512x512, full pipeline on full-resolution frames.",
+  "export_format": "ONNX",
+  "latency_image_size_px": [
+    512,
+    512
+  ],
+  "latency_learned_stage_cpu_ms": [
+    31.68264,
+    2.462279
+  ],
+  "latency_learned_stage_gpu_ms": null,
+  "gpu_device": null,
+  "latency_full_pipeline_ms": [
+    8424.1707,
+    4287.414222
+  ],
+  "slowest_stage_name": "denoise",
+  "slowest_stage_fraction": [
+    0.516862,
+    0.175858
+  ],
+  "_comment_detector": "Fixed-threshold (0.5) Faster R-CNN evaluation across the same 13 scenes for Phone JPEG, full ISP, and minimal RAW; Phone JPEG is used as the agreement reference.",
+  "detector_model": "torchvision fasterrcnn_resnet50_fpn",
+  "detector_confidence_threshold": 0.5,
+  "n_detector_scenes": 13,
+  "detections_phone_isp": 53,
+  "detections_my_isp": 40,
+  "detections_raw_minimal": 32,
+  "detector_mean_confidence_phone_isp": [
+    0.736235,
+    0.020695
+  ],
+  "detector_mean_confidence_my_isp": [
+    0.755895,
+    0.026273
+  ],
+  "detector_mean_confidence_raw_minimal": [
+    0.771137,
+    0.025827
+  ],
+  "detector_agreement_my_isp_vs_phone": [
+    0.595721,
+    0.095207
+  ],
+  "detector_agreement_raw_minimal_vs_phone": [
+    0.4505,
+    0.093342
+  ],
+  "detector_agreement_definition": "One-to-one F1 match with IoU >= 0.5 and identical COCO class against Phone JPEG reference"
+}
