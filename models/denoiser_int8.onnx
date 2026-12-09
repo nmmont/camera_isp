@@ -1,0 +1,341 @@
+
+onnx.quantize0.1.0:»²
+Q
+dec2.0.bias
+conv2d_2_bias_reshape_shapeconv2d_2_bias_reshape_output"Reshape
+M
+enc1.0.bias
+conv2d_bias_reshape_shapeconv2d_bias_reshape_output"Reshape
+Q
+enc2.0.bias
+conv2d_1_bias_reshape_shapeconv2d_1_bias_reshape_output"Reshape
+S
+out_conv.bias
+conv2d_3_bias_reshape_shapeconv2d_3_bias_reshape_output"Reshape
+P
+xx_quantizedx_scalex_zero_pointx_QuantizeLinear"DynamicQuantizeLinear
+a
+x_scale
+enc1.0.weight_scalenode_conv2d_quant_scales_mul:0node_conv2d_quant_scales_mul"Mul
+ü
+x_quantized
+enc1.0.weight_quantized
+x_zero_point
+enc1.0.weight_zero_pointconv2d_output_quantizednode_conv2d_quant"ConvInteger*
+auto_pad"NOTSET *
+	dilations@@ *
+group *
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+m
+conv2d_output_quantized#conv2d_output_quantized_cast_outputconv2d_output_quantized_cast"Cast*	
+to 
+‰
+#conv2d_output_quantized_cast_output
+node_conv2d_quant_scales_mul:0conv2dquant_scaled_output"node_conv2d_quant_output_scale_mul"Mul
+U
+conv2dquant_scaled_output
+conv2d_bias_reshape_outputconv2dconv2d_bias_add"Add
+”
+conv2drelu	node_relu"ReluJ¥
+	namespace—: raw_to_rgb_isp.denoiser_net.DenoiserUNet/enc1: torch.nn.modules.container.Sequential/enc1.1: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ±
+pkg.torch.onnx.class_hierarchy['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jƒ
+pkg.torch.onnx.fx_nodei%relu : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d,), kwargs = {})J<
+pkg.torch.onnx.name_scopes['', 'enc1', 'enc1.1', 'relu']JÒ
+pkg.torch.onnx.stack_trace³File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 20, in forward
+    e1 = self.enc1(x)
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+_
+relurelu_quantized
+relu_scalerelu_zero_pointrelu_QuantizeLinear"DynamicQuantizeLinear
+h
+
+relu_scale
+enc2.0.weight_scale node_conv2d_1_quant_scales_mul:0node_conv2d_1_quant_scales_mul"Mul
+†
+relu_quantized
+enc2.0.weight_quantized
+relu_zero_point
+enc2.0.weight_zero_pointconv2d_1_output_quantizednode_conv2d_1_quant"ConvInteger*
+auto_pad"NOTSET *
+	dilations@@ *
+group *
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+s
+conv2d_1_output_quantized%conv2d_1_output_quantized_cast_outputconv2d_1_output_quantized_cast"Cast*	
+to 
+‘
+%conv2d_1_output_quantized_cast_output
+ node_conv2d_1_quant_scales_mul:0conv2d_1quant_scaled_output$node_conv2d_1_quant_output_scale_mul"Mul
+]
+conv2d_1quant_scaled_output
+conv2d_1_bias_reshape_outputconv2d_1conv2d_1_bias_add"Add
+£
+conv2d_1relu_1node_relu_1"ReluJ§
+	namespace™: raw_to_rgb_isp.denoiser_net.DenoiserUNet/enc2: torch.nn.modules.container.Sequential/enc2.1: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ±
+pkg.torch.onnx.class_hierarchy['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_1,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'enc2', 'enc2.1', 'relu_1']JÓ
+pkg.torch.onnx.stack_trace´File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 21, in forward
+    e2 = self.enc2(e1)
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+i
+relu_1relu_1_quantizedrelu_1_scalerelu_1_zero_pointrelu_1_QuantizeLinear"DynamicQuantizeLinear
+j
+relu_1_scale
+dec2.0.weight_scale node_conv2d_2_quant_scales_mul:0node_conv2d_2_quant_scales_mul"Mul
+Š
+relu_1_quantized
+dec2.0.weight_quantized
+relu_1_zero_point
+dec2.0.weight_zero_pointconv2d_2_output_quantizednode_conv2d_2_quant"ConvInteger*
+auto_pad"NOTSET *
+	dilations@@ *
+group *
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+s
+conv2d_2_output_quantized%conv2d_2_output_quantized_cast_outputconv2d_2_output_quantized_cast"Cast*	
+to 
+‘
+%conv2d_2_output_quantized_cast_output
+ node_conv2d_2_quant_scales_mul:0conv2d_2quant_scaled_output$node_conv2d_2_quant_output_scale_mul"Mul
+]
+conv2d_2quant_scaled_output
+conv2d_2_bias_reshape_outputconv2d_2conv2d_2_bias_add"Add
+¨
+conv2d_2relu_2node_relu_2"ReluJ§
+	namespace™: raw_to_rgb_isp.denoiser_net.DenoiserUNet/dec2: torch.nn.modules.container.Sequential/dec2.1: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJ±
+pkg.torch.onnx.class_hierarchy['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‡
+pkg.torch.onnx.fx_nodem%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%conv2d_2,), kwargs = {})J>
+pkg.torch.onnx.name_scopes ['', 'dec2', 'dec2.1', 'relu_2']JØ
+pkg.torch.onnx.stack_trace¹File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 22, in forward
+    d2 = self.dec2(e2) + e1
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "c:\Users\nmmon\Desktop\EE513\.venv\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ã
+relu_2
+reluadd_24node_add_24"AddJO
+	namespaceB: raw_to_rgb_isp.denoiser_net.DenoiserUNet/add_24: aten.add.TensorJa
+pkg.torch.onnx.class_hierarchy?['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'aten.add.Tensor']J‰
+pkg.torch.onnx.fx_nodeo%add_24 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%relu_2, %relu), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_24']Jª
+pkg.torch.onnx.stack_trace‹File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 22, in forward
+    d2 = self.dec2(e2) + e1
+i
+add_24add_24_quantizedadd_24_scaleadd_24_zero_pointadd_24_QuantizeLinear"DynamicQuantizeLinear
+l
+add_24_scale
+out_conv.weight_scale node_conv2d_3_quant_scales_mul:0node_conv2d_3_quant_scales_mul"Mul
+
+add_24_quantized
+out_conv.weight_quantized
+add_24_zero_point
+out_conv.weight_zero_pointconv2d_3_output_quantizednode_conv2d_3_quant"ConvInteger*
+auto_pad"NOTSET *
+	dilations@@ *
+group *
+kernel_shape@@ *
+pads@@@@ *
+strides@@ 
+s
+conv2d_3_output_quantized%conv2d_3_output_quantized_cast_outputconv2d_3_output_quantized_cast"Cast*	
+to 
+‘
+%conv2d_3_output_quantized_cast_output
+ node_conv2d_3_quant_scales_mul:0conv2d_3quant_scaled_output$node_conv2d_3_quant_output_scale_mul"Mul
+]
+conv2d_3quant_scaled_output
+conv2d_3_bias_reshape_outputconv2d_3conv2d_3_bias_add"Add
+Ö
+x
+conv2d_3sub_16node_sub_16"SubJO
+	namespaceB: raw_to_rgb_isp.denoiser_net.DenoiserUNet/sub_16: aten.sub.TensorJa
+pkg.torch.onnx.class_hierarchy?['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'aten.sub.Tensor']Jˆ
+pkg.torch.onnx.fx_noden%sub_16 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%x, %conv2d_3), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'sub_16']J¿
+pkg.torch.onnx.stack_trace File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 24, in forward
+    return torch.clamp(x - pred_noise, 0.0, 1.0)
+è
+sub_16
+val_1
+val_3clamp
+node_clamp"ClipJQ
+	namespaceD: raw_to_rgb_isp.denoiser_net.DenoiserUNet/clamp: aten.clamp.defaultJd
+pkg.torch.onnx.class_hierarchyB['raw_to_rgb_isp.denoiser_net.DenoiserUNet', 'aten.clamp.default']J
+pkg.torch.onnx.fx_nodet%clamp : [num_users=1] = call_function[target=torch.ops.aten.clamp.default](args = (%sub_16, 0.0, 1.0), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'clamp']J¿
+pkg.torch.onnx.stack_trace File "c:\Users\nmmon\Desktop\EE513\Project2\camera_isp\src\raw_to_rgb_isp\denoiser_net.py", line 24, in forward
+    return torch.clamp(x - pred_noise, 0.0, 1.0)
+main_graph*SBenc1.0.biasJ@Ê?áº±G>÷ò˜=ÿ+¾ıy“=-ÇD»]Ó¸=Ÿ[®½ÈEx<Î0½X°>JÊ¾ƒY'=nì=±‹+>fÿÄ<*” Benc2.0.biasJ€qC!=¦ù¿<¡D!¼Ëe‚½é.d¼–ç[=ƒı–=ÅVb½ğiÌ¼ü *<ÔÑµ½{í‹=§N½%Ÿ¼Şû;¤½<2Ú<û¶ ½EY#½²ó9½ŠÄ¹<­á=‹=c£½½$½u`1¼MÏ”=/_—=:w“=&>T=¹ô=ìQ½*SBdec2.0.biasJ@"ÂD=]ÙÇ<Åí½ÙnÃ<£`Ï¼k€R=?S½TË=ê[	½ü‚¼ü <ã¼H½j¼ò5=ñ‹<ĞŠÁ¼*!Bout_conv.biasJãx5=1m½¬™À<*Bval_1J    *Bval_3J  €?*"7’;Benc1.0.weight_scale* *•Benc1.0.weight_zero_point*ÖBenc1.0.weight_quantizedJ°\ÛhÑLI’€jÜLg­„fÒĞ¦}ßI|¥‚ŒÁwÈMÃºaÉŸ™Z§@V·€¯ÒºŠ2‚Áâ¥­pw£—ÆÅS1…¯¼TÔ‰tî¬»¢UHĞ‡ÀÍW¥I„ES¤g´eKX´t®šmĞ­Ò‚ËØxê±œ°>Z¡Šk«XÃËˆº¼cvxğ9¥ÉvoV~Ñ»uj™½ÑmÔJ–u‹yrÌä~lIÃÁß~às¤>ÙiFiN˜•Ê­~İŸuvtp¿¶R¥å©]’±ˆ`Ïw×Š«JÛnÁm½Å´dÍÊ‘}¨¢§w¼ªäAà˜¯LÙuO[Òt¯W£‡ÇfÛŞD\x{Æ§vjw¾Å„¸fbl‚Ï¼Zg£ƒvµMMäÂ¹rOhÚGŸâ²îp‰feNR…z¸Œè’vÉ©½h•Of®œÀÃ¯Å¨xÃÄ¹šaj¬U“¥bİ»owQ×Ã£wÀ¥Ñ8¹[DcÔw”ŸĞ¡xƒ³k•`¸}’@f€ÆÎ¡ÓêÍ]Ë\½ásVSÈWTë¼¨N¾ÏŒšX·È«S}ÂÈÂÀÔG~KrVÑ­İ¥Ö¦‰ıpQ [÷{˜ŒW®uÿ¥Á¬‰*.:ÿÿÿÿÿÿÿÿÿBconv2d_bias_reshape_shape*"^òƒ;Benc2.0.weight_scale**oBenc2.0.weight_zero_point*¦$ Benc2.0.weight_quantizedJ€$~otzi{shi`Ufann`W~ce{ekmYsh]mnrax‚{zca…t€qš* [!†‚rwZlrqgmr}„ri}ZdyhnDoU\lug[aaibouyamrp]s|fWYj`m~haˆ||Št[pzla{{h}wttciwwv_`fh…_rlpv]Zpm]bXWv\\w~oŠ~npTlŠg{^atjxe|gbcq{‰cwŠR‰„9€q=cN,|TbjmtkZximw‡[|^jxuoI‡Yco«=mukvkw\}lff\jd}hxaxfdƒzgojkbTnƒQO„g€jfr\r|{oPY‚xevc|[lt~iy~—`k²sy†x‰zjmŠcb‰]qekcz\}rqŠ‰rbƒ„{q{u\hwbb†zWc^_^kZ{[AcTMjZthkdY€kfs_tSZkw}sN„dS^qYoi~d~s^ig\psu`}}r}xZYibk}epw_mt[soR_af|piƒ]bfVzpRtbSun|{fwpvhh€gwb^ejjsm_jxv[}wswƒhkfho[[b\|on`_|]]gkz[nc€grgr‚\n^qjƒx€^n|d\^ulndntkag\^€zu_t{ympkiwk`]ej|e^fr^a{kdtubbpnxmhtor€i€njgfsga\p|_frjok~wp~x]^b~y|^ya‡|j`Vyuni‹wXuelnyƒ„€duqƒDjgk”„hdze]TL{r5yƒO~fm`e†qns{oiwvq[ƒv5}a}\kitzwp\c~€z‹‚zknZeha~pvh€{M{iQ„ShcM‹l_g]~“mgi`euzyjn^¨"R;¬swl{unr{|xlne\`ft|zZ~{}_v^cvnl€nu{xrz}|s^ctjyZƒƒql³_‚’+dovj|d~t[wwdf][netZxzoa~yƒ|kzzwkp‚pZkq[rynout|_kgisd\Y|aiq_tn|{p^csxouakpx[bcyijnMjgrXqomrbgtiokcqd`_m|€j‚o^qwi~h€q_ibtfagysr~j`m]ivJŒ{jw’{U_i{Svvym|fs}cea}vrrw†npflxaah`w_{‚Zonuktrxj~|erna^v\ƒub€rd€um]`^aXdb_eƒ‚v^‚inZ‰‚VZ€^lpW?wp~f’g‚{_e‚b\‚mZ^v…n‰e{^a}‚z~||]xo|nk}fpz„q»xy…v~«wFF‰_‰bpr—ŠihŒ~}heyŒrU`pn~€jb~gk~xƒ`kcwj‚obz`g\~t…yyc‰zc—rymhp‡„{„‡‰n}[†kce…bqilgt_pƒnx€]u]`br‹hk‚p^l‰tk`p`h†j`g_j}]]zd}{t~mf‰~pb~‘ƒ™ŒVrm‚tkxZtt\]hZ^†deƒk£cld†tSnmjtpƒ{`q{ijpgkwrpi^cjokxoyvmOƒwko~y]}m_‚fc\u€pwq_ls}l€tR|VYZ{]g^}|Xj~fmao]ys…]†j}]‚owypg[^va|sa~v~_x_\wy^_hRxt[€pulvlxq~l€j\€tzrƒatzƒop{pq€e\ev}\ft^skoƒtuu[ii`fwi^b^zjbxmvp‡b‚rzz\gm€vn^`nf|vamJtzMk€@Yzzcjbm`vz\uboc`}qsn_]\eg[^ye\au€e{v^pbx]w]eoezo}vkxc[twxax]}^{zlwnskyfjkwhZ}{\en\p\{yuzk_‚~dtmrwq^ynd{lc{wqwhzgk[dgg}s}^`qZy_xYc‚m|u‚oyxcxxeq~{„zmhbt~r_|geXvRevyz[{ga_qma„aja{uyWyfjdTV`‚—V=dTygŸ…gSvaowe{g_Zfnyp[xgfx]bb^ƒ‚z^hsoa~ƒtTgzcqdlw~rumwruo‰\vhbVn_ww|„``ssbf€jumyFPX?¹¬AMhdepZw}^~WzŠgZdntƒho„|pUW`xƒz{`seqcoyVqxyivSmqUrƒ‰|_c…\ƒEkkvu‰cr|…`a„@ =B‡„sp~ƒƒyi|‚ƒ€€~{}€pZzsjkes…ƒjZœOyslgfWm{fy‰}d}{~e„‚‹kX^Zljhg‚Šwi`^rpxu}f{tzmf]nrgyp‚d„lr}be~]\nkv]ZoihbwaY[zsPW–‰€°‰ƒ\pjXWQtopte`x„e\ji}Ucz|Œa’eodxbwlov|s‚t}wlx„fmspp~qf‚g`et“Yj`[s|peze^ia|w]{{i€vqts€so€•l^~o^~xl|wff^pbycx[p_sebzc†hgkhdlhjhe`vwx„t_mbhpmtMgy7:H“€CmX€{Z‰vxpŠƒu_U`b†^[qrdjfbrq_ed^fekf‚~^lqw`pƒha{…„h|s^vonj‡srzqvorak€b|XfR‚™y7A;zmk\|bpzga`qatjuzp[^qcYqrzhrul\inny]vxe\vfz]kzrc^t^p]\to€y[uahqf|na‚}i`€x_ybi~nijojm^keuws~b{htmnwgfx‚]rjp~dfd[viehrnpna]~v\vfb~}wjhgq^ej{nx~ruutc]}[ft}_z^xkpmwwkjfbbn„csk\bo€vkrqh~zlg_ª¤£­½Í{ƒ€wgmk|_j]hkfxfv^}Zing‚xsvg\ja^z|hƒonjhlj\pum~uoh~‚oe€mfremki|]lbl\ytxv}[q[ifx^xuv^qt…{^cLno[{qj|w}]aDTŒŒi„v€fuumwy€fvƒ|ize|etZMrLZqkr«‡xi{†}qDd|je‰cc€ˆ€oš WHtÓcmod}_e|^zoojlvgVbndkzrzOm\}tIY€G²ƒŒu‡‡\~MWS|Tz„‹rl~rtju§nt]~QxgQzla[sVeYseX\hbn\Ps…Tbpyw`rgc€z†L^lEXvldp]v]Yber~jŒ]w|z}”ejmkWw\r[xzvjZlˆbke]dpoz|lzz]~lZrqc}|t{]plgl‡tq•~lˆ_\‚[nu`xˆmqzWskUvg\º‘Z»—h²[ƒgk‚ib|‚r|j|r{b_rqknt]uco]fbuadbooc]rviro]ndu]c][tb}xc\a^j{k\€o[sd]|vjoz^np`o_}oxjjjizZ_fkxd\]_{w‚l]]jf]z_\yZqrrt~m`nf~md|{[axod€dw||{{ed{{`h…Zif}suohx~\rYnq[gfvg~atp‚l‚[e]jW€ƒirRm‹v+€ù¥•9usQ‡Ylf}r{|cuuƒm‡\ƒgp^_hs t{cv‚qg€`w€|]ˆhu^X]_afv{irj‘rhd„‹gc|odbzb‹rbg[dm]…r`[­l|WFV‰hmyk{w^rqcsi~\{ZyuYc^\vsnkg|_hgmqvobl^zi{pp}|jh^]_sm`fc\]Zrm{dtycjcfqZwdq|^dsjnpƒn‚ryiayyt`rzmjtgdsk\y€`tpa\bs}evX[f}tl^Zxji~Yno„€‰lcQfZjdp†jfzx~cotp`t]god\ap_Xm`w]_]^qxp||mtasrpvoP…†ipM_ru|eŠ}aq‚z†[t{\y^wrijYƒˆsp~r[_c]udjd]bz}abdfy{tnmtqWa}}{}†„qou`g„|atltpt€‚{so{ejtX^>jk\}]cegmix^]|cgrYuwl}g|ydiv{k_qyjmzƒ^gjsu]ehzb_mfo_Vogy}h{Xawmikl[nh€yk€ppmyXZj`Zvtp}un‚][i{rXeoh_nvpzd{skeolZ]X]s`utg€}€if_|oYcm_w{€„€e}qZiTih`m_†z~PIiqR\ˆcbvuunc|~]zeo~^}m…rtepTqk—¹v¥†]§zv_dMCd‚WPn^vga^jg~uu‚pcrxkzrnwfbfodk„i_e€nc_|[bzrmfpdCj^g€ŒYkZl‰…a{hhdd{ecˆ—ycvhtym`z|`n€[zrhv^\bnpa‚]nluaˆdni‰xg|ajxod~vsx|hb_jh_tŠ_LBRnK?‰Mm^nycbm~T~€k‚jdtqb†rB“Tl†j_…nd‚zt[^grc_‰\pˆoymi„ogx…nulX]T~•ybzjsmhla``yps‚}†|pkrldTtn‰‘z’|`ka|aulz|no]ehgdus€ˆ„[ƒaylqkdn^l[ab{v}kqp_ld>cIN[dVcJo[SiqUov~…X~~lde]yne‚ƒ}~pk~]uh\`]„of]jmtuŠ€f~qthcpmXZsx}_R€}Xm~||u|bbkzn]{zmn‚‡˜‘U™pgf_koeclumo}q}oqgajW}_rsaruh{`‚f~]eiiWulm^^nNS‡e}’›”Îz_TxvayUim]vxZt\€okxqyfcƒt€qde|`bfrfz[qu]‚]€ƒh`k}|^_[M^sw`||sqx_hwS[]~f€^\\znezo…‡„s^ze|{WXe{\][_[Zks}^]_u{_\‚‚yY^a|d€o‚pmwo_kirdel{pÈ.Ø;_ÿ@viX{qhrzzyYi`Pwj{t_`w~kfŠ~jteurgfh~hut`g}‚v€hu]kiquvsh_Z‰e`Wt€nr„cVWk€b`|lt\m_xvz‡Yxu‚zŸghkx{zxYcfŠvƒƒgl„sbjxxxSe||^swr~r`d{nfe†jg^vW†ŒŠH—„ZL¦‹~O[ƒceitkU_yobi<zˆnRQtdƒogji‚Zoki„s\[[`bofsfor|Š’\fqwwO\y]cn]i‰}ic\|v[wuhUr†khl`‚gh_rgo|~lx^|qm[t|npnt‹pkotzfƒcmyzƒZinuVtoyidRu¿(V×V+¨Q^WqvŒL…LgSmuldg…spwŒhl„zj_ˆrwychXoooop„d]hdu\XrldH…`Y‰mqwo‰is\Vnjj|€cgnq\{v¥€mt\‡sp\tebqaƒaƒuuu~kvlY}^_e_kiqpt|Zvtbm^pflyxx{bƒzgkmbx…kl…\e…dieugbu^}‚|ngdn„‚pugfdd\]hqgk~kcf|^vaj~qk„o^r€rwhvivzt{nsh€q‡|awvxkm†}fpv\f~€qbkplZPv~^*0:ÿÿÿÿÿÿÿÿÿBconv2d_1_bias_reshape_shape*"ï³M;Bdec2.0.weight_scale* *†Bdec2.0.weight_zero_point*¦$ Bdec2.0.weight_quantizedJ€$—z°’}‡‡t†vÈu—lrÁ³½Ÿ¾~„Ç}ˆz€ˆt‰“„£·vq‡ˆX}{‚|€ˆu„…’|—›¬vo„ƒkª˜or£h“…”~yš•’y‘u{}–‹u‹‰‰t–‰”’Ê¬Yµs,µg±y‡{oŠwŠxxkrl²›š—ƒ‡{‘xwŠŠvv‚‚‹‹y:Ë¸„÷q7sªT´‹5¤‰†ƒ‹˜„”„ly†n–„w{{x—•uzz—’m~{}t—w‹yzos¬‘«Äk€cœ}[Š–mÈ¦uƒwˆ’ˆ|Œyˆ€„‘Œ›‚”„…„”›•tx›²€ ˜b‰uŠ|||oŸ{|qwu—‘”‰„‘—z‡x…xs‚“xwœ£³i˜¿gÈW}‡zwšy…wv{‚¡„Œƒ”fp…y—’Š„w|t••vš€‚š—‘‡›x˜Ÿxxsz‹ƒ~€”’w‹ƒw‹w}…xƒ‚€~†—‚q“‘‡‡‰f}¤”’ƒœ—”}v{”‰‹ƒ…‘€w~…‰zˆ‚…vw{†‚•—|‚¬ˆv˜‰‚s—œ‚‡„•†ˆy‹„Š{†©ƒ•v}ˆŠ~€Š„}™„Œ˜‡”ƒˆ•‚xlŠ•Š•t|”‹`MŸ¦·“‡„{£”j”|}~y’zŠŒz~ƒwwv…Œ’•Œ‡‡ˆ‹nk|š|b~›’‡ƒwx˜‘Œ˜“‡ƒ‰y€ƒˆ…™z‡wtv{›’Œ`~Œ}™eŒ—˜–}u““ƒ˜se~§{©t„‡—‡Œ–‹†›ƒ••y…¢“«¯¯Œ—ro¨‹ˆ–‡xwv}—„“„{{‡—{~„†ƒ}}“œ~•˜šxŠ˜}†xˆy˜”š¥–—©°©—‹Œ’x|‰ŒS:i‹elÉ¨~{k·–§f•}™w^|`o˜T\’z”~‘„{‚z”“q{“r:<\bM¿®å˜†‚†ˆŒ~œL_l‹Ywvks[a¡•ˆˆšz’vw’›…‚¢|–‰‡{ˆ‰i†š¡–“v•}y}—––†‚š”–‡—tkŒ‘†‡s~”‚—‹…›€„w—{ƒ~•u•—„n}„Œ‘tv‰šs–t}v}š–Œ†Œs~u…xyx”–zx€…•—ˆv}uˆ„uƒ˜„††€}—‰¤­²¥˜¥Š„|‹`šŒz~z„|}†Š|ŒŠ„w~r‰Š‹{|tt‡„“ŠŠ|ˆ“vv—“†ÁÁÄŠpy“}v˜y‡”™zs„˜‘x—„¤Seuk|J—¸¦›®¦…{ƒ„‡•™Šwš‚†Œ’}ˆ€{zœuz‡vu€–yvŒ‰p¨‰­‘“£ƒnM¿€z€‰‚ˆfpr‚‹’wwt€x~ƒŠ—uv€€‚Œx…y„š‡“{ˆ‹Š›u}—o€•ˆw‡vuxt~y‘Š”˜‚osxw†“‹ƒ—tux¦ ™tu¡”„Ÿ˜l»’ƒy~Œ—˜‡‹s‡™ls”—tˆ”‰“™•ŠŠ›uƒ€–|ŒFzqËª™„¦»‡‚®t´š›yx…‡v’ƒ‡˜‚•vj˜‘‘˜w‚§F£¨©w‘™‚†y„‘€‹‰€hge†€•š w‰ƒ{w‹‚‡‘}rvv‹Š´}}mq}f¢hƒ^™zOz}9“}€€†zuzxvƒ¤˜|n ‡€™„ŒŒ‚y“s…Œv‡”†”›€€›|~yˆ¼£ª²j‘•ŒYÈsŸ„ƒ‡~„Ÿ…w‹–‹„y|Šnˆ‚ ›‘l‰hïgoz‹½v “˜yi£}‰œtz—ˆ–‹{“t’‡‰•†t‰Š˜Ÿ~vÇªh¾¯‘¹´Š”}‘‹ƒ‡w‘‚˜vt‰Ÿs€“ˆ–v•…ˆq””~ƒ‚ƒx’ed{²g‰ƒ…€o‹yg‹w˜€‹‘‡˜†…‘‰‰•ƒ’x’st–m{~Š{›~€‰}™…„¬”¦\cgŸ•´„›|‚™’‘w{“‘’{y•uxtV1 ²œ²o‰Ÿo‚˜cm|œˆy’‰’‹Œ’Œ‡y‰tyu{Š—…„x‡t‹{šu†y†‚ƒ{šŠxz‹€nK=˜ºª}{”†‹‚‹†•‘‘–{”œ•ƒ‡}”z“‚~…‰ty“•y›™ŒgŒovzƒŒ{pˆ‹œ‰˜{’s…Š€ƒ“Œr{‹ˆƒx‹–‰–•s†x‡u~†€’”†{‚}‰uv‡„—–s“…{|‰’”“’v”{†Œ‡‰v†wrƒ‹’Œ‡{ƒŠu”‡„xuz‚}Œ•†w’~ƒ‚‡„w||u•Šy~t”{‹”‘“sŒ{|‚~”‡‡—}sŒ–‚€„‹„˜”—‹•u—‹~†vŒ”z‰}u„…|{’‰|vzuŒ‘’…yr–€‹x‹‘uŒ†‘‡’Œ†‰|‡„’“’“•…’ŠŠ’•~yŒˆ…x–v|ˆŠvzu‚y€”s~~s’Œ’•“|’ƒ{v{y—‘’„ˆ’–„ƒ‡t€{‹Š˜’‚r{‹‡{€‚„z—{‹c—†„œx¡‹~o“ojxm—j“lqˆ’‹–˜‚y~y“}’}{š”ys€{v•–Œ‚„‰•yw†{}¨{—™¡…gˆ}…Š˜h£‚z‚–xxvw’€€}‚wŒ—utŸ–…uŠˆe¢s­rqœ•“€Œ–ƒu}~ˆ–€˜…„ƒyz”‘•‰|‘‹‹‚†Š—‡‰ŠfÑWƒŒ`„¨Œ——m‹“uu‡„Œz‚xok³~€v•­‰{|‚}„~ŒssŒ…{„˜ƒ”“{’ƒfnŠx|ƒ‘¿q†€Š”dt†{|pƒ€†–‡’™‰{‘ƒ••x™‘zy¢`poš‚—i…“˜‡‘o›…†”™„‚•‡€}Œ†tuŒ„“’€~Œ–su„•‘‹•—„|{‘‡‹‹w”|†€ˆ{Š•†€y~—•‹—”‹–†‰‘v‡—„Œx„”…v‚Š}‡Œ‘z‘s|wŠ†’v‡„ƒ’z|~v’”}ŒwyŒ‡ƒƒ|……t|tw–t…}„{—u––…•ˆƒ‰€wt”Šty‹tŠs•tt‚—†zy|ww‹”w“}‰}vv…Š{v…x…sˆ—ˆ€‡w†„yŠŠ’ˆŠvw}Šy’t„ww‰˜‘wu€—‘€•w™}”ƒ„zƒ„‡tŒ’”z€utu”wx•—–”w{‡yŒ}‚t‰w‰—’s}z–€’wˆ|†ˆ‹v•yw•w€‚‡}…‹ŠŒ|…‘ˆ—}x{–”‘tz}}…‡Š‹†yt}~”{€zx“ˆt€‹xx€Šz“ssx“uxq|„‰r…ˆ’‹‹~‡tŒ{†—Œvy„—uw„‹‰–y|’y†€wŒŒnw{p}“tz†‚€ƒ‹{}t|m‘“p’™“˜ztx‹v˜w—~‰•ƒ€Šsxzqˆw}‰Œ‹s†‘s“„‹“‹…–y|vŒs‹{—€x“‡‰–~}Š’’‰yxŒ}†ˆŠ–v~ƒ—‚„w”……{swŒ‡€zvk‰w‡’z€ƒ—“†•‡ˆ†”~—xz—Œ‘rtyv‡Šw†z{”‰w‹—‚“xŠvƒ‡‹{•†–}|{yŒ{“oˆt}”†˜hŠ‰}Ã£º¡~· z‘›ƒ“—‹qk„µ–ƒw~Œ›†’‘„xŒy{|u|{Šzu‹e‰ywYŸ‡I¡Ÿ€†’“…qqŒ‡™‚†ˆƒ˜€y˜”‡t‰vyª^Pyhœ‰swwˆ†›{›’ u‰ˆlno‘…€„ƒ†r‹uvs‡{~‰’~˜ŸƒŒ x”ƒº†²´‡º»—’“•ƒz…`“˜z“˜‚‹y‡ˆ’xxŠoz{ƒssŠs}“jxpŒ›‡‰•† ¢}Ó¢vo‰”u“‚y–¡}}–•“„y’}sx‘“‡‚s•gpÑ´v†´ƒ„zˆ‘{—ƒŒŒŒ|…{€xu……’’‘††Œ„„w~{xyƒ’xxx”“—…’}˜z”wt{x…„u’‚ty‚‡Šu{“†‚w—ƒ€“‹xu}Œ‹|Š‘~ŠŒ“…|z•w˜t”‡””€‹„–„‡vˆ€t“~‚r—„s–ˆ‰~”‘€u”‰‚ƒ’‡tz‡„’‚w{”„‡‹v|……—r„vŒ“{u~’v—vwŒtu|—t€‚…–‚‹~t†}ˆˆs‡|w‹’†w…z‚“„|•t–”–‹r„tt‰~~†u–—{™u„Šx}‰x‡Š–y•‹xx‚t•}ˆ’‰‡•t„w‘–ƒ–†yy€‚‚wŠš‹}rwtu‹}„‰Š|–}“‰x…Œt€±N …q‚€~d­c{qš˜oh‰jƒpo„}yŠ—ƒ††”—€r§rthds ’ƒ„jn~€†‚¬kfh‡“vdU~ŒŒyˆ‰„y€ikŒŠ‹p…qmx‘‡vƒƒ‘½Êm„}Œ‚§…|³V†m”‚vyuˆr|qmyj~’ƒ‘†•{yu’|hŠszw™•‡„cšˆ«·sauz!ŒŠ‡{†‚ˆˆ‘‹‰šz~‰€o’~ŒtoÿŒ‰—y“yt¥‡ewb}–””}Œv˜†Œ~…ˆuzjw•}›‚‘pskŒ}|’~p]9Ö”–oˆp|•¥u†«v›¡u’˜¢•i®€\«ƒ”–xa{‘Šdd€p‚Â‚m~‘|m˜•x‘i—x‘ŠwÃÎ–ÈÖ™¯¹’‹“—’„z€f•“€—Šo„w€x‰ƒ††““”œvuwn†”pŠ¥ruyƒyc¡rw‚€ƒw“†q~‡„|–uŒ“‰Œ–„’„Š“hx”}Ÿl”t{™—|——~dkozšˆ„~x”„„}‹Œ–y•Œ‹xŒ—|•‹mÂëÍOlftf‡zˆƒ–Š‡Œt…ƒj•w{oŠy}–‘y…xŒšqw‰p‹z€szˆz•¸V@È¢¶ªm]•‚x™¬ˆ  yŠz„}y•…œˆ‘¡w„’œ‡zuzy™•x{˜ˆ‘‡ˆ†~Šz˜uy’n„|}†tu‡~‰•m€•~s€–yz–¡‘x•{W½r¬Œyvxuˆ‡tŠt†š‘€q¡q€€u‹”’—‚€yw~xu„Š­ˆˆ’n†~{šzy‹–šyvx–‘ƒ„{‚x{“wŒ‚uŒœ”s|wˆšŸŒj‘Šƒl‡‘sv}‹’KX`¡œ–¡—|sx‘†zŒƒt†sˆ‰~AŠ”cŠe›•¦]Û³kéšPÑ½˜v‰|}†€x†™•„‚ˆ¡”‹‹•€‚“‚ˆxu•Œ‚yƒ”…~y—’„ƒgÂ\l‡Co©‹š‹|gszŒ_œœ–†‰Œ†w†zˆszš†—Œ”|~~ˆp}™zq‹‡ƒx™„k›„Œ™z”‡•s~z}‘‡ƒ{”€tŠƒ‚”z˜ƒŠ|xt‚tx‡ˆtv—“|“‘€‘–ƒ“sy‹ƒ~‹Š‘}ƒs~xˆ€y‘w“xŠx‚‚€˜z‚ƒŠ‘ys‰{•‘|~‘‚˜uvŠ{–{‘’–v‡t€‡Š~”}‚x—…”x•—…xs”t•s„sŠ‹†wƒ“z€w}…uˆ|…sˆ“v†~{‰v…|’“‘}ƒ„~—ˆw‚‘‚€†ƒ„Œu‡–‚‘‡s“yrŒ‰u{”“”†€vr~~s•u‰{”–€—•vr”•z†•‹—}–w{‰s|††‹rŠ„{w•x“–“Œ‹‚ˆw†}‘uŠtv–„xu’“ˆˆ”y‡ssrs|€„–€w’*0:ÿÿÿÿÿÿÿÿÿBconv2d_2_bias_reshape_shape*"j-±:Bout_conv.weight_scale*"*…Bout_conv.weight_zero_point*ØBout_conv.weight_quantizedJ°Õwz°0eSvœ˜­¿hªdTkT”’‹§»tMU Æ}¬’dŸˆi_ZÁRuÀ™µhQ ¤oA„·MmŒV_Š¿’™„Mš‹±XŒƒ§¢Š/®]¶cf¶qg^¼{Ÿ¼hjœoLs—ƒ¥¯bb“S½T¡t}s‹¥eÀ7‰{]¤¥wkp­qšºHxRÌRf`¡P‹¾j´oÄEEÉn¤ÓTb¥Js[‘ŒJŠ“›³¨eƒW¼wj`u‹¤oP9¸hmÃqM‡W£¹¹Œ¶‘£„–@™­‰PÀÆœ•kk›]›·QšyŸv|@p‹¿w˜¦J©Š…°½{¹M´_£i®„˜y‡usº]YŸ…lg»½›c¾‡P®´¦nÉ~¶x¸•kp¬f’§kÿ5 5€ÏY“l˜’À\£Q‚ºjEeaˆ‡­‰my™L‚¶²uYId­š›º“„YX>©¶…§pRc†8cŸ§£ªŸRk»[L´Y ¤dšA¯~U¬ÀZ³¤VdE‰c‡’o¶ˆ•–pl‚‰n½U–¸Uj‹§Hš›oS”w©¯7w›ˆ°†sz¥¢‰šn‚Œ¹‘/¯¸Y’e*0:ÿÿÿÿÿÿÿÿÿBconv2d_3_bias_reshape_shapeZ¤
+x!
+
+
+
+height
+width"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNonebk
+clamp!
+
+
+
+height
+width"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUTjÚ
+enc1.0.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_enc1_0_weightjÊ
+enc1.0.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_enc1_0_biasjÚ
+enc2.0.weight
+
+ 
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_enc2_0_weightjÊ
+enc2.0.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_enc2_0_biasjÚ
+dec2.0.weight
+
+
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_dec2_0_weightjÊ
+dec2.0.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_dec2_0_biasjŞ
+out_conv.weight
+
+
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
+!pkg.torch.onnx.original_node_namep_out_conv_weightjÎ
+out_conv.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_out_conv_biasjB
+val_1
+ "1
+$pkg.onnxscript.optimizer.folded_from	['val_0']jB
+val_3
+ "1
+$pkg.onnxscript.optimizer.folded_from	['val_2']j+
+conv2d!
+
+
+
+height
+widthj)
+relu!
+
+
+
+height
+widthj-
+conv2d_1!
+
+
+ 
+height
+widthj+
+relu_1!
+
+
+ 
+height
+widthj-
+conv2d_2!
+
+
+
+height
+widthj+
+relu_2!
+
+
+
+height
+widthj+
+add_24!
+
+
+
+height
+widthj-
+conv2d_3!
+
+
+
+height
+widthj+
+sub_16!
+
+
+
+height
+width‚ó
+0pkg.torch.export.ExportedProgram.graph_signature¾
+# inputs
+p_enc1_0_weight: PARAMETER target='enc1.0.weight'
+p_enc1_0_bias: PARAMETER target='enc1.0.bias'
+p_enc2_0_weight: PARAMETER target='enc2.0.weight'
+p_enc2_0_bias: PARAMETER target='enc2.0.bias'
+p_dec2_0_weight: PARAMETER target='dec2.0.weight'
+p_dec2_0_bias: PARAMETER target='dec2.0.bias'
+p_out_conv_weight: PARAMETER target='out_conv.weight'
+p_out_conv_bias: PARAMETER target='out_conv.bias'
+x: USER_INPUT
+
+# outputs
+clamp: USER_OUTPUT
+‚[
+2pkg.torch.export.ExportedProgram.range_constraints%{s53: VR[16, 4096], s0: VR[16, 4096]}B
+ r
+
+onnx.inferonnxruntime.quant
